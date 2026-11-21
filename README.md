@@ -194,7 +194,7 @@ The maintained shape targets are included from `shape/Makefile`.
 `make validate` runs shape checks and the content suite.
 `make validate-docker` runs the Frappe integration environment.
 
-See [the adoption proposal](spec/openspec/changes/adopt-openchart-triad/proposal.md)
+See [the archived adoption proposal](spec/openspec/changes/archive/2026-11-15-adopt-openchart-triad/proposal.md)
 and [implementation tasks](spec/specs/002-triad-adoption/tasks.md).
 Historical single-repository worktrees retain their original commits.
 

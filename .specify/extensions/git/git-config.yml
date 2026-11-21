@@ -73,4 +73,4 @@ auto_commit:
 
 checkout_mode: worktree
 base_branch: main
-worktree_root: ../openChart-worktrees
+worktree_root: worktrees

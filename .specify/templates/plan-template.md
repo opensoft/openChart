@@ -2,7 +2,7 @@
 
 **Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
 
-**Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
+**Input**: Feature specification from `spec/specs/[###-feature-name]/spec.md`
 
 **Note**: This template is filled in by the `/speckit-plan` command; its definition describes the execution workflow.
 
@@ -40,14 +40,20 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Evaluate concrete compliance against `.specify/memory/constitution.md` (boilerplate passes are invalid):
+
+- **Principle I (HIPAA Privacy, Synthetic Safety & Consent)**: Encryption, RBAC/purpose-bound context, distinct consent/proxy semantics, break-glass, tamper-evident audit, and `SYN-` synthetic-only fixtures.
+- **Principle II (Provenance, Append-Only Succession & Guarded API)**: Explicit epistemic provenance class, `exposure`/`reliance` tags where applicable, immutable succession amendments, and guarded `open_chart.api.*` atomic writes.
+- **Principle III (Species-Neutral Identity & Default-Closed Authority)**: Wallet-free human operability preserved; autonomous AI acts off by default unless all four runtime gates hold.
+- **Principle IV (Test-First Conformance & Security Review)**: Failing golden round-trip, negative/neutralization, guard, and bench tests planned before implementation; security risk analysis impact noted.
+- **Principles V–VII (Boundary, Versioned Contracts & Bench Portability)**: Within `openChart` clinical scope (no billing/slot-scheduling), zero runtime dependency on Medx/openPractice/HealthLinc, additive API/FHIR contracts, and standard-bench portability preserved.
 
 ## Project Structure
 
-### Documentation (this feature)
+### Documentation (spec leg: `spec/`)
 
 ```text
-specs/[###-feature]/
+spec/specs/[###-feature]/
 ├── plan.md              # This file (/speckit-plan command output)
 ├── research.md          # Phase 0 output (/speckit-plan command)
 ├── data-model.md        # Phase 1 output (/speckit-plan command)
@@ -56,48 +62,30 @@ specs/[###-feature]/
 └── tasks.md             # Phase 2 output (/speckit-tasks command - NOT created by /speckit-plan)
 ```
 
-### Source Code (repository root)
+### Source Code (code leg: `code/`)
 <!--
   ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
+  for this feature inside the Triad code leg (`code/`). Delete unused options
+  and expand with real paths. The delivered plan must not include Option labels.
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
-
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
+# [REMOVE IF UNUSED] Option 1: Frappe clinical backend (DEFAULT)
+code/
+├── open_chart/
+│   ├── api/
+│   ├── open_chart/doctype/
+│   └── [domain_module]/
+├── scripts/
 └── tests/
+    └── fixtures/
 
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
+# [REMOVE IF UNUSED] Option 2: Backend + Flutter clinical surface / Companion sidecar
+code/
+├── open_chart/
+├── companion_service/
+├── apps/[flutter_surface]/
 └── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real
