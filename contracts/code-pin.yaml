@@ -21,7 +21,7 @@ leg_role: code
 source_repository: opensoft/openChart-code
 submodule_path: "code"
 
-commit: "7af39180dffd251b0ffa66593762d5b8208c24df"
+commit: "783072b0475d3854e481ee6a80f9d13a0a0141a7"
 revision_kind: commit
 
 digest_algorithm: sha256
