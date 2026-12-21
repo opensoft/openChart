@@ -21,7 +21,7 @@ leg_role: code
 source_repository: opensoft/openChart-code
 submodule_path: "code"
 
-commit: "7c762a0230135a68756e735ab648b74434e4af5f"
+commit: "99ca13a73f2f5b43fda13738dae0568ca8f77699"
 revision_kind: commit
 
 digest_algorithm: sha256
@@ -36,7 +36,7 @@ digest_algorithm: sha256
 # <oid>`, so a leg's own pin moving is drift too.
 digest_definition: sorted-ls-tree-r-v1
 digests:
-  tree_sha256: "a29bd456459e6500b012fdde3c4f1a8e203390f4afaaae1b9ae6228603a4a067"
+  tree_sha256: "812a2a60919a9abd779b4489bb4f2e42a6dc78df2c6b58f4b47f6ee2a6b7462e"
 
 verify_pin: scripts/validate-pins.py
 resync_runbook: "README.md#the-lockstep-invariant"
